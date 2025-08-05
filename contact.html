@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact | Credit Approval Prediction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fbff; }
+    header, footer { background: #195fe1; color: #fff; text-align: center; padding: 20px 0; }
+    nav { display: flex; gap: 30px; justify-content: center; background: #2675ec; padding: 14px 0; }
+    nav a { color: #fff; font-weight: 600; text-decoration: none; font-size: 1.1em; transition: color 0.2s; }
+    nav a:hover { color: #ffd600; }
+    .container { max-width: 480px; margin: 40px auto; background: #fff; border-radius: 10px; padding: 36px 30px; box-shadow: 0 4px 24px rgba(25,95,225,0.08);}
+    h1 { color: #195fe1; }
+    .contact-box { background: #e7f3ff; padding: 23px 18px; border-radius: 7px; border-left: 5px solid #2675ec; text-align: center; margin-top: 30px;}
+    .contact-box a { color: #195fe1; text-decoration: none; font-weight: 600;}
+    .contact-box a:hover { text-decoration: underline;}
+    footer { font-size: 1em; margin-top: 40px;}
+    @media (max-width: 700px) {
+      .container { padding: 18px 8px; }
+      nav { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Contact Us</h1>
+</header>
+<nav>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('predict') }}">Approval Tool</a>
+  <a href="{{ url_for('contact') }}">Contact</a>
+</nav>
+<div class="container">
+  <div class="contact-box">
+    <p>For inquiries or feedback on the Credit Approval Prediction tool, email:</p>
+    <a href="mailto:support@example.com">support@example.com</a>
+  </div>
+  <p style="margin-top:38px;font-size:.97em;color:#444;">We value your questions and suggestions to improve this service!</p>
+</div>
+<footer>
+  &copy; 2025 Credit Approval Predictor
+</footer>
+</body>
+</html>

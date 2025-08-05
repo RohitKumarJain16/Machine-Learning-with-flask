@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About | Credit Approval Prediction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fbff; }
+    header, footer { background: #195fe1; color: #fff; text-align: center; padding: 20px 0; }
+    nav { display: flex; gap: 30px; justify-content: center; background: #2675ec; padding: 14px 0; }
+    nav a { color: #fff; font-weight: 600; text-decoration: none; font-size: 1.1em; transition: color 0.2s; }
+    nav a:hover { color: #ffd600; }
+    .container { max-width: 700px; margin: 40px auto; background: #fff; border-radius: 10px; padding: 40px 30px; box-shadow: 0 4px 24px rgba(25,95,225,0.08);}
+    h1 { color: #195fe1; }
+    h2 { color: #133c82; }
+    ul { margin-top: 22px; }
+    li { line-height: 1.7;}
+    footer { font-size: 1em; margin-top: 50px; }
+    @media (max-width: 700px) {
+      .container { padding: 18px 8px; }
+      nav { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>About Credit Approval Predictor</h1>
+</header>
+<nav>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('predict') }}">Approval Tool</a>
+  <a href="{{ url_for('contact') }}">Contact</a>
+</nav>
+<div class="container">
+  <p>
+    This application predicts whether a credit application will be approved, based on details such as age, job type, marital status, education, account balance, housing loan status, communication duration, and the current campaign count.
+  </p>
+  <ul>
+    <li>Uses a logistic regression model trained on real bank marketing data.</li>
+    <li>Considers both numeric and categorical features, with one-hot encoding for categorical predictors like job, marital status, education, and others.</li>
+    <li>Offers accessible, transparent, and unbiased credit scoring for banks and applicants alike.</li>
+  </ul>
+  <h2>Benefits</h2>
+  <ul>
+    <li>Quick, fair, and data-driven credit decisions.</li>
+    <li>No personal data is stored: privacy respected.</li>
+    <li>Helps banks accelerate loan review and helps users pre-check their eligibility.</li>
+  </ul>
+</div>
+<footer>
+  &copy; 2025 Credit Approval Predictor. Powered by machine learning.
+</footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Approval Tool | Credit Approval Prediction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f8fbff; }
+    header, footer { background: #195fe1; color: #fff; text-align: center; padding: 20px 0; }
+    nav { display: flex; gap: 30px; justify-content: center; background: #2675ec; padding: 14px 0; }
+    nav a { color: #fff; font-weight: 600; text-decoration: none; font-size: 1.1em; transition: color 0.2s; }
+    nav a:hover { color: #ffd600; }
+    .container { max-width: 500px; margin: 40px auto; background: #fff; border-radius: 10px; padding: 35px 23px; box-shadow: 0 4px 24px rgba(25,95,225,0.08); }
+    h1 { color: #195fe1; }
+    label { display: block; margin: 16px 0 5px 0; font-weight: 600; }
+    select, input { width: 100%; padding: 9px; font-size: 1em; border: 1.5px solid #bdd5fc; border-radius: 5px; }
+    button { margin-top: 22px; width: 100%; padding: 12px; font-size: 1.08em; background: #195fe1; color: #fff; border: none; border-radius: 7px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: #1240a2; }
+    .result { margin-top: 30px; background: #f6ffed; border-left: 6px solid #64d75a; border-radius: 7px; padding: 18px; text-align: center; font-weight: 600; font-size: 1.15em; }
+    @media (max-width: 700px) { .container { padding: 13px 6px; } nav { gap: 10px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Credit Approval Tool</h1>
+</header>
+<nav>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('predict') }}">Approval Tool</a>
+  <a href="{{ url_for('contact') }}">Contact</a>
+</nav>
+<div class="container">
+  <form method="POST" action="{{ url_for('predict') }}">
+    <label for="age">Age:</label>
+    <input type="number" min="18" max="100" id="age" name="age" required />
+
+    <label for="job">Job:</label>
+    <select id="job" name="job" required>
+      <option value="" disabled selected>Select</option>
+      <option value="admin.">Admin</option>
+      <option value="blue-collar">Blue-collar</option>
+      <option value="entrepreneur">Entrepreneur</option>
+      <option value="housemaid">Housemaid</option>
+      <option value="management">Management</option>
+      <option value="retired">Retired</option>
+      <option value="self-employed">Self-employed</option>
+      <option value="services">Services</option>
+      <option value="student">Student</option>
+      <option value="technician">Technician</option>
+      <option value="unemployed">Unemployed</option>
+      <option value="unknown">Unknown</option>
+    </select>
+
+    <label for="marital">Marital Status:</label>
+    <select id="marital" name="marital" required>
+      <option value="" disabled selected>Select</option>
+      <option value="married">Married</option>
+      <option value="single">Single</option>
+      <option value="divorced">Divorced</option>
+    </select>
+
+    <label for="education">Education:</label>
+    <select id="education" name="education" required>
+      <option value="" disabled selected>Select</option>
+      <option value="primary">Primary</option>
+      <option value="secondary">Secondary</option>
+      <option value="tertiary">Tertiary</option>
+      <option value="unknown">Unknown</option>
+    </select>
+
+    <label for="balance">Account Balance:</label>
+    <input type="number" id="balance" name="balance" required />
+
+    <label for="housing">Housing Loan:</label>
+    <select id="housing" name="housing" required>
+      <option value="" disabled selected>Select</option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+
+    <label for="duration">Call Duration (seconds):</label>
+    <input type="number" min="0" id="duration" name="duration" required />
+
+    <label for="campaign">Current Campaign Contacts:</label>
+    <input type="number" min="0" id="campaign" name="campaign" required />
+
+    <button type="submit">Check Approval</button>
+  </form>
+
+  {% if prediction_result %}
+    <div class="result">
+      Prediction Result: <b>{{ prediction_result }}</b>
+    </div>
+  {% endif %}
+</div>
+<footer>
+  &copy; 2025 Credit Approval Predictor. Machine learning. Real results.
+</footer>
+</body>
+</html>
